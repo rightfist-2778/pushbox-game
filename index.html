@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>推方块</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="hud" aria-label="游戏状态">
+        <div>
+          <p class="eyebrow">Sokoban</p>
+          <h1>推方块</h1>
+        </div>
+        <div class="stats">
+          <span><strong id="levelNumber">1</strong>关</span>
+          <span><strong id="moveCount">0</strong>步</span>
+          <span><strong id="pushCount">0</strong>推</span>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="游戏操作">
+        <button id="prevLevel" type="button" title="上一关">上一关</button>
+        <button id="nextLevel" type="button" title="下一关">下一关</button>
+        <button id="undoMove" type="button" title="撤销">撤销</button>
+        <button id="restartLevel" type="button" title="重开">重开</button>
+      </section>
+
+      <section class="board-wrap" aria-live="polite">
+        <div id="board" class="board" role="grid" aria-label="推方块棋盘"></div>
+        <div id="message" class="message" hidden></div>
+      </section>
+
+      <section class="controls" aria-label="方向控制">
+        <button class="dir spacer" type="button" aria-hidden="true" tabindex="-1"></button>
+        <button class="dir" type="button" data-dir="up" aria-label="向上">▲</button>
+        <button class="dir spacer" type="button" aria-hidden="true" tabindex="-1"></button>
+        <button class="dir" type="button" data-dir="left" aria-label="向左">◀</button>
+        <button class="dir" type="button" data-dir="down" aria-label="向下">▼</button>
+        <button class="dir" type="button" data-dir="right" aria-label="向右">▶</button>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

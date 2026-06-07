@@ -1,0 +1,255 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --ink: #1d2530;
+  --muted: #667085;
+  --panel: #fffdf8;
+  --line: #d7d0c3;
+  --wall: #303946;
+  --floor: #e9e2d6;
+  --goal: #e4572e;
+  --box: #b88746;
+  --box-done: #2f9c95;
+  --player: #2d6cdf;
+  --shadow: 0 18px 45px rgba(35, 42, 55, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(135deg, rgba(47, 156, 149, 0.16), transparent 34%),
+    linear-gradient(315deg, rgba(228, 87, 46, 0.13), transparent 30%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(94vw, 760px);
+  padding: 24px;
+}
+
+.hud {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.stats span,
+.toolbar button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.9);
+  box-shadow: 0 8px 18px rgba(35, 42, 55, 0.07);
+}
+
+.stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px;
+  color: var(--muted);
+}
+
+.stats strong {
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolbar button,
+.dir {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toolbar button:hover,
+.dir:hover {
+  border-color: #9d9385;
+  transform: translateY(-1px);
+}
+
+.board-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.board {
+  display: grid;
+  gap: 4px;
+  touch-action: none;
+}
+
+.cell {
+  width: clamp(34px, 8vw, 62px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--floor);
+  position: relative;
+}
+
+.wall {
+  background: var(--wall);
+  box-shadow: inset 0 -5px rgba(0, 0, 0, 0.22);
+}
+
+.goal::after {
+  content: "";
+  width: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--goal);
+  opacity: 0.9;
+}
+
+.box::before,
+.box-on-goal::before,
+.player::before {
+  content: "";
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  z-index: 1;
+}
+
+.box::before,
+.box-on-goal::before {
+  background: linear-gradient(145deg, #d3a15b, var(--box));
+  border: 2px solid rgba(82, 50, 20, 0.28);
+  box-shadow: inset 0 -6px rgba(78, 45, 12, 0.16);
+}
+
+.box-on-goal::before {
+  background: linear-gradient(145deg, #52c1b8, var(--box-done));
+}
+
+.player::before {
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #9fc2ff 0 18%, var(--player) 19% 100%);
+  border: 2px solid rgba(29, 75, 153, 0.28);
+  box-shadow: 0 7px 14px rgba(45, 108, 223, 0.25);
+}
+
+.message {
+  position: absolute;
+  inset: 18px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.9);
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.message[hidden] {
+  display: none;
+}
+
+.controls {
+  width: min(240px, 76vw);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px auto 0;
+}
+
+.dir {
+  height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf8;
+  box-shadow: 0 8px 18px rgba(35, 42, 55, 0.08);
+  font-size: 20px;
+}
+
+.spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  body {
+    place-items: start center;
+  }
+
+  .app {
+    padding: 16px 12px 24px;
+  }
+
+  .hud {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .stats {
+    justify-content: start;
+  }
+
+  .toolbar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .board-wrap {
+    min-height: 260px;
+    padding: 10px;
+  }
+}

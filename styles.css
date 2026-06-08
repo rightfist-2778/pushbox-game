@@ -175,6 +175,10 @@ h1 {
   background: linear-gradient(145deg, #52c1b8, var(--box-done));
 }
 
+.box-on-goal.goal::after {
+  display: none;
+}
+
 .player::before {
   border-radius: 50%;
   background: radial-gradient(circle at 35% 28%, #9fc2ff 0 18%, var(--player) 19% 100%);
